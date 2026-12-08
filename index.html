@@ -492,6 +492,10 @@ $('theme').onclick = () => {
 };
 applyTheme();
 start();
+// Offline play on the website (skipped inside the claude.ai viewer and for file://)
+if ('serviceWorker' in navigator && !window.claude && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
 </script>
 </body>
 </html>
